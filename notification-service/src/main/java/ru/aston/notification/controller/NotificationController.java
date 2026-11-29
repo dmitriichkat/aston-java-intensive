@@ -15,7 +15,7 @@ public class NotificationController {
         this.emailService = emailService;
     }
 
-    @PostMapping
+    @PostMapping("/send")
     @ResponseStatus(HttpStatus.ACCEPTED)
     public void send (@Valid @RequestBody NotificationRequest request) {
         emailService.send(request.email(), request.type());

@@ -7,8 +7,9 @@
 ## Инструкции запуска
 1. Создание локальной базы данных **astondb**;
 2. Настройка переменных окружения **DB_USER** и **DB_PASSWORD**;
-3. Запуск user-service: **UserServiceApplication.java**, notification-service: **NotificationServiceApplication.java**.
+3. Создание в корне проекта .env и инициализация **DB_USER** и **DB_PASSWORD** для docker-compose.
 4. Запуск **Docker** перед тестированием **testcontainers**.
+5. docker compose up --build -d
 
 ## Модуль 2. SQL, Hibernate, JPA
 Разработать консольное приложение (user-service) на Java, использующее Hibernate для взаимодействия с PostgreSQL, без использования Spring.
@@ -70,6 +71,17 @@
 * external configuration (https://github.com/dmitriichkat/aston-config-repo)
 
 Реализации данных паттернов можно найти в модулях spring cloud.
+
+## Модуль 8. DevOps
+Создать docker-compose.yml, который развернет всю микросервисную систему, включая 
+* Kafka, 
+* PostgreSQL, 
+* API Gateway, 
+* Service Discovery, 
+* External Configuration 
+* 2 микросервиса (user-service и notification-service, созданные ранее). 
+
+Проверить, что сервисы корректно взаимодействуют друг с другом в контейнерной среде.
 
 ## Стек технологий
 * **JDK 19**
